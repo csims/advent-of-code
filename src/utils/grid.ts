@@ -1,6 +1,6 @@
 import { at } from './array'
 
-export const getGridSize = <T>(lines: string[] | T[][]) => {
+export const getGridSize = (lines: string[] | unknown[][]) => {
   return [lines[0].length, lines.length]
 }
 

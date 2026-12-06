@@ -56,9 +56,12 @@ const calculateEquation = (
   }, 0)
 }
 
-const findValidEquations = (equations: Equation[], operators: Operator[]) => {
+const findValidEquations = (
+  equations: Equation[],
+  validOperators: Operator[]
+) => {
   return equations.reduce((sum, { answer, numbers }) => {
-    const operatorCombos = cartesianProduct(operators, numbers.length - 1)
+    const operatorCombos = cartesianProduct(validOperators, numbers.length - 1)
     const isValidEquation = operatorCombos.some(
       o => calculateEquation(numbers, o) === answer
     )
@@ -76,9 +79,9 @@ const findValidEquations = (equations: Equation[], operators: Operator[]) => {
 export const part1 = (input: string) => {
   const lines = parseLines(input)
   const equations = lines.map(parseEquation)
-  const operators: Operator[] = ['+', '*']
+  const part1Operators: Operator[] = ['+', '*']
 
-  return findValidEquations(equations, operators)
+  return findValidEquations(equations, part1Operators)
 }
 
 /**
@@ -88,7 +91,7 @@ export const part1 = (input: string) => {
 export const part2 = (input: string) => {
   const lines = parseLines(input)
   const equations = lines.map(parseEquation)
-  const operators: Operator[] = ['+', '*', '||']
+  const part2Operators: Operator[] = ['+', '*', '||']
 
-  return findValidEquations(equations, operators)
+  return findValidEquations(equations, part2Operators)
 }

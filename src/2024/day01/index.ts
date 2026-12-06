@@ -26,8 +26,8 @@ const parseLists = (input: string) => {
  */
 export const part1 = (input: string) => {
   const [list1, list2] = parseLists(input)
-  const list1Sorted = list1.toSorted()
-  const list2Sorted = list2.toSorted()
+  const list1Sorted = list1.toSorted((a, b) => a - b)
+  const list2Sorted = list2.toSorted((a, b) => a - b)
   const zipped = zip(list1Sorted, list2Sorted)
 
   return sum(zipped.map(x => difference(...x)))

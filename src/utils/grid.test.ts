@@ -36,7 +36,7 @@ test('getAtPos', () => {
       ],
       [3, 3]
     )
-  ).toThrow()
+  ).toThrow(Error("3 isn't a valid index, try again?"))
 })
 
 test('parsePos', () => {

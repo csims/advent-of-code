@@ -13,8 +13,8 @@ type File = Chunk & {
 }
 
 const computeChecksum = (blocks: string[]) => {
-  return blocks.reduce((sum, curr, i) => {
-    return curr === '.' ? sum : sum + Number(curr) * i
+  return blocks.reduce((blockSum, curr, i) => {
+    return curr === '.' ? blockSum : blockSum + Number(curr) * i
   }, 0)
 }
 
@@ -36,11 +36,15 @@ const parseDiskMap = (diskMap: string) => {
     .forEach((block, i) => {
       if (i % 2 === 0) {
         // it's a file
-        const fileBlocks: string[] = new Array(block).fill(`${i / 2}`)
+        const fileBlocks: string[] = Array.from({ length: block }).map(
+          () => `${i / 2}`
+        )
         blocks.push(...fileBlocks)
       } else {
         // it's free space
-        const freeSpaceBlocks: string[] = new Array(block).fill('.')
+        const freeSpaceBlocks: string[] = Array.from({ length: block }).map(
+          () => '.'
+        )
         blocks.push(...freeSpaceBlocks)
       }
     })

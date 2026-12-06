@@ -28,7 +28,7 @@ const findPart1Count = (x: number, y: number, grid: string[][]) => {
     )
   )
 
-  return matches.filter(m => !!m).length
+  return matches.filter(m => m).length
 }
 
 const isPart2Match = (x: number, y: number, grid: string[][]) => {

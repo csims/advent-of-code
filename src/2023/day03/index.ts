@@ -56,7 +56,7 @@ const isPartNumber = (
       partNumber.startIndex - 1,
       partNumber.endIndex + 2
     )
-    return /[^\d\w\.]/.test(substr)
+    return /[^\d\w.]/.test(substr)
   })
 }
 

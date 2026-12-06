@@ -3,17 +3,17 @@
 Install dependencies:
 
 ```sh
-npm install
+pnpm install
 ```
 
 Run tests:
 
 ```sh
-npm test
+pnpm test
 ```
 
 Scaffold a new day (e.g. day 1):
 
 ```sh
-npm run scaffold 1
+pnpm scaffold 1
 ```

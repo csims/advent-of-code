@@ -28,8 +28,8 @@ test('zip', () => {
     [2, 5],
     [3, 6]
   ])
-  expect(() => zip([1], [2, 3])).toThrow()
-  expect(() => zip([1, 2], [3])).toThrow()
+  expect(() => zip([1], [2, 3])).toThrow('')
+  expect(() => zip([1, 2], [3])).toThrow('')
 })
 
 test('unzip', () => {
@@ -51,12 +51,18 @@ test('range', () => {
   expect(range(0, 0)).toEqual([])
   expect(range(0, 5)).toEqual([0, 1, 2, 3, 4])
   expect(range(1, 5)).toEqual([1, 2, 3, 4])
-  expect(() => range(0, Number.NaN)).toThrow()
+  expect(() => range(0, Number.NaN)).toThrow(
+    Error('start and stop must be integers')
+  )
 })
 
 test('at', () => {
   expect(at([1, 2, 3], 0)).toEqual(1)
   expect(at([1, 2, 3], 2)).toEqual(3)
-  expect(() => at([1, 2, 3], 3)).toThrow()
-  expect(() => at([1, 2, 3], -1)).toThrow()
+  expect(() => at([1, 2, 3], 3)).toThrow(
+    Error("3 isn't a valid index, try again?")
+  )
+  expect(() => at([1, 2, 3], -1)).toThrow(
+    Error("-1 isn't a valid index, try again?")
+  )
 })

@@ -1,8 +1,6 @@
 // https://adventofcode.com/2024/day/14
 
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
-import { product, range } from '../../utils/array'
-import { getGridSize } from '../../utils/grid'
+import { product } from '../../utils/array'
 import { isDefined, parseLines } from '../../utils/helpers'
 
 type Robot = {
@@ -52,10 +50,10 @@ const calculateSafetyFactors = (
   return robotCounts
 }
 
-const findXmasTree = (robots: Robot[], mapSize: number[], seconds: number) => {
-  const map = Array(mapSize[1])
-    .fill([])
-    .map(() => Array(mapSize[0]).fill(' '))
+const findXmasTree = (robots: Robot[], mapSize: number[], _seconds: number) => {
+  const map = Array.from({ length: mapSize[1] }, () => []).map(() =>
+    Array.from({ length: mapSize[0] }, () => ' ')
+  )
 
   robots.forEach(({ pos }) => {
     map[pos[1]][pos[0]] = 'o'
@@ -63,11 +61,13 @@ const findXmasTree = (robots: Robot[], mapSize: number[], seconds: number) => {
   const strMap = map.map(m => m.join('')).join('\n')
 
   if (strMap.includes('ooooooooooo')) {
-    console.log('-----------------')
-    console.log('FOUND SOMETHING at', seconds + 1)
-    console.log(strMap)
-    console.log('-----------------')
+    // console.log('-----------------')
+    // console.log('FOUND SOMETHING at', _seconds + 1)
+    // console.log(strMap)
+    // console.log('-----------------')
     return true
+  } else {
+    return false
   }
 }
 
@@ -103,4 +103,6 @@ export const part2 = (input: string, mapSize: number[]) => {
       return i + 1
     }
   }
+
+  return Infinity
 }

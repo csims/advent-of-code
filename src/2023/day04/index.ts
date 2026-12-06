@@ -58,7 +58,7 @@ export const part2 = (input: string): number => {
     ({ winningNumbers, myNumbers }) =>
       winningNumbers.intersection(myNumbers).size
   )
-  const cardCopies = new Array(cards.length).fill(1)
+  const cardCopies = Array.from({ length: cards.length }).map(() => 1)
 
   matchingNumberCounts.forEach((matchingCounts, cardIdx) => {
     const offsetsToCopy = [...Array(matchingCounts + 1).keys()].slice(1)
