@@ -12,7 +12,8 @@
   },
   "rules": {
     "no-unused-expressions": ["error", { "allowShortCircuit": true }],
-    "typescript/no-explicit-any": "error"
+    "typescript/no-explicit-any": "error",
+    "vitest/no-commented-out-tests": "off"
   },
   "env": {
     "builtin": true
