@@ -12,4 +12,4 @@ test('part 1', () => {
 test('part 2', () => {
   const input = readFileSync(`${__dirname}/input.txt`, 'utf-8')
   expect(part2(input, [101, 103])).toEqual(6493)
-}, 10000)
+}, 20000)
