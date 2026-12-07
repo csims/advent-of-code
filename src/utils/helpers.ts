@@ -5,7 +5,7 @@ export const isDefined = <T>(x: T | null | undefined): x is NonNullable<T> =>
 
 export const splitNumbers = (line: string) => line.split(/\s+/).map(Number)
 
-// biome-ignore lint/suspicious/noExplicitAny:
+// oxlint-disable-next-line typescript/no-explicit-any
 export const memoize = <T extends (...args: any[]) => any>(fn: T) => {
   const cache: Record<string, ReturnType<T>> = {}
 

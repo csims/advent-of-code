@@ -7,6 +7,7 @@ const day = Number(args[0])
 
 if (!day || day < 1 || day > 25) {
   console.error('Invalid day')
+  console.error('Usage: `pnpm scaffold <day>`')
   process.exit(1)
 }
 
