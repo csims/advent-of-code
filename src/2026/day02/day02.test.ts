@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { part1 } from '.'
+import { part1, part2 } from '.'
 
 test('part 1', () => {
   const exampleInput = readFileSync(`${__dirname}/inputExample.txt`, 'utf-8')
@@ -9,10 +9,10 @@ test('part 1', () => {
   expect(part1(input)).toEqual(3926)
 })
 
-// test('part 2', () => {
-//   const exampleInput = readFileSync(`${__dirname}/inputExample.txt`, 'utf-8')
-//   // expect(part2(exampleInput)).toEqual(0)
+test('part 2', () => {
+  const exampleInput = readFileSync(`${__dirname}/inputExample2.txt`, 'utf-8')
+  expect(part2(exampleInput)).toEqual(32)
 
-//   const input = readFileSync(`${__dirname}/input.txt`, 'utf-8')
-//   // expect(part2(input)).toEqual(0)
-// })
+  const input = readFileSync(`${__dirname}/input.txt`, 'utf-8')
+  expect(part2(input)).toEqual(6259)
+})

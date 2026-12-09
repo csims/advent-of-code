@@ -1,17 +1,20 @@
 // https://adventofcode.com/2026/day/2
 
+import { countOccurrences } from '../../utils/array'
 import { parseLines } from '../../utils/helpers'
 
-const Colors = {
-  r: 0,
-  o: 1,
-  y: 2,
-  g: 3,
-  b: 4,
-  v: 5
-} as const
-type Color = keyof typeof Colors
-const colorCount = Object.keys(Colors).length
+const colors = ['r', 'o', 'y', 'g', 'b', 'v']
+const colorPos = colors.reduce<Record<string, number>>(
+  (acc, curr, idx) => ({ ...acc, [curr]: idx }),
+  {}
+)
+
+const distanceToNext = (current: string, next: string) => {
+  const currPos = colorPos[current]
+  const nextPos = colorPos[next]
+  // account for wrapping back around
+  return nextPos - currPos + (nextPos > currPos ? 0 : colors.length)
+}
 
 /**
  * Part 1:
@@ -22,16 +25,12 @@ const colorCount = Object.keys(Colors).length
  */
 export const part1 = (input: string) => {
   const lines = parseLines(input)
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  const instructions = lines[0].split('') as readonly Color[]
+  const instructions = lines[0].split('')
   let traveled = 0
-  let currentColor: Color = 'r'
+  let currentColor: string = colors[0]
 
   instructions.forEach(nextColor => {
-    const currPos = Colors[currentColor]
-    const nextPos = Colors[nextColor]
-    // account for wrapping back around
-    traveled += nextPos - currPos + (nextPos > currPos ? 0 : colorCount)
+    traveled += distanceToNext(currentColor, nextColor)
     currentColor = nextColor
   })
 
@@ -40,7 +39,43 @@ export const part1 = (input: string) => {
 
 /**
  * Part 2:
+ * If the instructions were arranged such that the robot traveled the farthest
+ * possible distance between each waypoint, find the max distance the robot
+ * could travel for the given instructions.
  */
-// export const part2 = (input: string) => {
-//   const lines = parseLines(input)
-// }
+export const part2 = (input: string) => {
+  const lines = parseLines(input)
+  const instructions = lines[0].split('')
+  const instructionCounts = new Map(
+    Object.entries(countOccurrences(instructions))
+  )
+  let currentColor = colors[0]
+  let distance = 0
+
+  while (instructionCounts.size > 0) {
+    const maxDistance = instructionCounts.keys().reduce(
+      (currentMax, nextInstr) => {
+        const nextDistance = distanceToNext(currentColor, nextInstr)
+        return nextDistance > currentMax.distance
+          ? { color: nextInstr, distance: nextDistance }
+          : currentMax
+      },
+      {
+        color: '',
+        distance: 0
+      }
+    )
+
+    currentColor = maxDistance.color
+    distance += maxDistance.distance
+
+    const remainingCount = instructionCounts.get(currentColor) ?? 0
+    if (remainingCount > 1) {
+      instructionCounts.set(currentColor, remainingCount - 1)
+    } else {
+      instructionCounts.delete(currentColor)
+    }
+  }
+
+  return distance
+}
